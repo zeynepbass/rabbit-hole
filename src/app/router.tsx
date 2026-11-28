@@ -1,6 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { AppLayout } from '@/components/organisms/AppLayout'
-import { RequireAuth } from '@/features/auth/RequireAuth'
+import { RedirectIfAuthed, RequireAuth } from '@/features/auth/RequireAuth'
 import { NotFoundPage, RouteErrorPage } from './NotFoundPage'
 
 export const router = createBrowserRouter([
@@ -8,6 +8,15 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     children: [
       { path: '/', element: <Navigate to="/app" replace /> },
+      {
+        element: <RedirectIfAuthed />,
+        children: [
+          { path: '/login', lazy: () => import('@/features/auth/LoginPage').then((m) => ({ Component: m.LoginPage })) },
+          { path: '/register', lazy: () => import('@/features/auth/RegisterPage').then((m) => ({ Component: m.RegisterPage })) },
+          { path: '/forgot-password', lazy: () => import('@/features/auth/ForgotPasswordPage').then((m) => ({ Component: m.ForgotPasswordPage })) },
+        ],
+      },
+      { path: '/reset-password', lazy: () => import('@/features/auth/ResetPasswordPage').then((m) => ({ Component: m.ResetPasswordPage })) },
       {
         element: <RequireAuth />,
         children: [

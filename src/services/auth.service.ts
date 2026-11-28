@@ -6,6 +6,7 @@ import { hashPassword } from './password'
 import { readJson, removeKey, writeJson } from './storage'
 
 const SESSION_DAYS = 14
+const RESET_MINUTES = 30
 
 interface Session {
   token: string
@@ -119,10 +120,31 @@ export const authService = {
     removeKey('session')
   },
 
-  async requestPasswordReset(email: string) {
+  async requestPasswordReset(email: string): Promise<{ email: string; demoToken: string | null }> {
     await ready()
     await mockLatency(300, 600)
-    return { email: email.trim().toLowerCase() }
+    const normalized = email.trim().toLowerCase()
+    const user = db.all('users').find((u) => u.email.toLowerCase() === normalized && u.passwordHash)
+    if (!user) return { email: normalized, demoToken: null }
+    const token = crypto.randomUUID()
+    writeJson('password-reset', { token, userId: user.id, expiresAt: new Date(Date.now() + RESET_MINUTES * 60_000).toISOString() })
+    return { email: normalized, demoToken: token }
+  },
+
+  async resetPassword(token: string, password: string): Promise<void> {
+    await ready()
+    await mockLatency(300, 600)
+    const reset = readJson<{ token: string; userId: string; expiresAt: string } | null>('password-reset', null)
+    if (!reset || reset.token !== token || new Date(reset.expiresAt).getTime() < Date.now()) {
+      throw new AuthError('Sıfırlama bağlantısı geçersiz ya da süresi dolmuş. Lütfen yeni bir bağlantı iste.')
+    }
+    const users = db.all('users')
+    const index = users.findIndex((u) => u.id === reset.userId)
+    if (index < 0) throw new AuthError('Kullanıcı bulunamadı.')
+    const salt = crypto.randomUUID()
+    users[index] = { ...users[index], salt, passwordHash: await hashPassword(password, salt) }
+    db.save('users', users)
+    removeKey('password-reset')
   },
 
   async updateProfile(patch: Partial<Pick<User, 'name' | 'username' | 'bio' | 'avatarUrl' | 'location' | 'website'>>): Promise<User> {
