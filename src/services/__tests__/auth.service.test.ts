@@ -33,3 +33,20 @@ describe('authService (mock)', () => {
     expect(await authService.getCurrentUser()).toBeNull()
   })
 })
+
+describe('password reset (mock)', () => {
+  beforeEach(() => resetForTests())
+
+  it('issues a one-time token and lets the user sign in with the new password', async () => {
+    const { demoToken } = await authService.requestPasswordReset(DEMO_CREDENTIALS.email)
+    expect(demoToken).toBeTruthy()
+    await authService.resetPassword(demoToken as string, 'YeniSifre!42')
+    await expect(authService.login(DEMO_CREDENTIALS.email, DEMO_CREDENTIALS.password)).rejects.toThrow()
+    expect((await authService.login(DEMO_CREDENTIALS.email, 'YeniSifre!42')).username).toBe('zeynepbas')
+    await expect(authService.resetPassword(demoToken as string, 'Baska!4242')).rejects.toThrow('geçersiz')
+  })
+
+  it('does not issue tokens for unknown e-mails', async () => {
+    expect((await authService.requestPasswordReset('kimse@example.com')).demoToken).toBeNull()
+  })
+})
