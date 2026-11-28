@@ -123,7 +123,7 @@ export function EditorTopBar(props: EditorTopBarProps) {
       </div>
       <div className="ml-auto flex items-center gap-1 md:ml-0">
         {readOnly ? (
-          <Button variant="primary" size="sm" onClick={onDuplicate} loading={duplicating}>
+          <Button variant="primary" size="sm" onClick={onDuplicate} loading={duplicating} aria-label="Kopyala ve düzenle">
             <Copy /> <span className="hidden sm:inline">Kopyala ve düzenle</span>
           </Button>
         ) : (
