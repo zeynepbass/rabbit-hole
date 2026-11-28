@@ -12,11 +12,11 @@ interface Props {
 }
 
 const W = 1200
-const H = 300
+const H = 360
 
 function pointFor(i: number, n: number) {
   const x = n === 1 ? W / 2 : 110 + (i * (W - 220)) / (n - 1)
-  const y = H / 2 + Math.sin(i * 1.3) * 52
+  const y = H / 2 + Math.sin(i * 1.3) * 40
   return { x, y }
 }
 
@@ -40,15 +40,16 @@ export const JourneyPath = memo(function JourneyPath({ stops, position, branches
           </radialGradient>
         </defs>
         {branches.slice(0, 4).map((b, i) => {
-          const angle = -Math.PI / 2 + (i - 1.5) * 0.75
-          const bx = cur.x + Math.cos(angle) * 150
-          const by = cur.y + Math.sin(angle) * 105 + (i % 2 ? 150 : 0)
+          const above = i % 2 === 0
+          const bx = Math.min(W - 60, Math.max(60, cur.x + [-120, 140, 150, -150][i]))
+          const by = cur.y + (above ? -125 : 130)
+          const label = b.topic.title.length > 24 ? `${b.topic.title.slice(0, 23)}…` : b.topic.title
           return (
             <g key={b.topic.slug} opacity={0.75}>
-              <path d={`M${cur.x} ${cur.y} Q${(cur.x + bx) / 2 + 30} ${(cur.y + by) / 2} ${bx} ${by}`} fill="none" stroke={EDGE_KIND_META[b.relation].color} strokeOpacity={0.5} strokeDasharray={EDGE_KIND_META[b.relation].dash ?? '3 4'} />
+              <path d={`M${cur.x} ${cur.y + (above ? -30 : 30)} Q${(cur.x + bx) / 2} ${by + (above ? 40 : -40)} ${bx} ${by}`} fill="none" stroke={EDGE_KIND_META[b.relation].color} strokeOpacity={0.5} strokeDasharray={EDGE_KIND_META[b.relation].dash ?? '3 4'} />
               <circle cx={bx} cy={by} r={5} fill={NODE_KIND_META[b.topic.kind].color} />
-              <text x={bx} y={by + 20} textAnchor="middle" className="fill-t2 font-sans text-[13px]">
-                {b.topic.title.length > 22 ? `${b.topic.title.slice(0, 21)}…` : b.topic.title}
+              <text x={bx} y={above ? by - 12 : by + 22} textAnchor="middle" className="fill-t2 font-sans text-[13px]">
+                {label}
               </text>
             </g>
           )

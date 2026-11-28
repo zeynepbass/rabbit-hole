@@ -68,7 +68,7 @@ function JourneyView({ journey }: { journey: Journey }) {
           <ChevronLeft className="size-5" />
         </Link>
         <div className="min-w-0 flex-1">
-          <p className="eyebrow">Keşif yolculuğu · {user?.name}</p>
+          <p className="eyebrow hidden sm:block">Keşif yolculuğu · {user?.name}</p>
           <h1 className="truncate text-[16px] font-semibold">{journey.title}</h1>
         </div>
         <span className="hidden items-center gap-1.5 rounded-full border border-b2 px-3 py-1.5 text-sm text-t2 sm:flex">
@@ -77,7 +77,7 @@ function JourneyView({ journey }: { journey: Journey }) {
         <span className="rounded-full border border-b2 px-3 py-1.5 font-mono text-sm text-t2" aria-live="polite">
           Durak {pos + 1} / {stops.length}
         </span>
-        <Button onClick={() => setAdding(current)}>
+        <Button onClick={() => setAdding(current)} aria-label={`${current.title} konusunu haritaya ekle`}>
           <Plus /> <span className="hidden sm:inline">Haritaya ekle</span>
         </Button>
         <DropdownMenu>
