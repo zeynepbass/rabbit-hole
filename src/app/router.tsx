@@ -28,6 +28,9 @@ export const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               { index: true, lazy: () => import('@/features/dashboard/DashboardPage').then((m) => ({ Component: m.DashboardPage })) },
+              { path: 'profile', lazy: () => import('@/features/profile/ProfilePage').then((m) => ({ Component: m.ProfilePage })) },
+              { path: 'profile/edit', lazy: () => import('@/features/profile/EditProfilePage').then((m) => ({ Component: m.EditProfilePage })) },
+              { path: 'u/:username', lazy: () => import('@/features/profile/ProfilePage').then((m) => ({ Component: m.UserProfilePage })) },
               { path: 'explore', lazy: () => import('@/features/explore/ExplorePage').then((m) => ({ Component: m.ExplorePage })) },
               { path: 'topics', lazy: () => import('@/features/topics/TopicsPage').then((m) => ({ Component: m.TopicsPage })) },
               { path: 'topics/:topicId', lazy: () => import('@/features/topics/TopicDetailPage').then((m) => ({ Component: m.TopicDetailPage })) },

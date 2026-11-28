@@ -231,7 +231,9 @@ export function ExplorePage() {
                 <li key={user.id} className="flex items-center gap-3 rounded-r3 border border-b1 bg-s1 p-3">
                   <Avatar name={user.name} src={user.avatarUrl} size={44} />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{user.name}</span>
+                    <Link to={`/app/u/${user.username}`} className="block font-semibold hover:text-cyan">
+                      {user.name}
+                    </Link>
                     <span className="block text-xs text-t3">
                       @{user.username} · {count} harita · {formatNumber(likes)} beğeni
                     </span>
