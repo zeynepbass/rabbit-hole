@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router'
+import { createBrowserRouter } from 'react-router'
 import { PageLoader } from '@/components/molecules/PageLoader'
 import { AppLayout } from '@/components/organisms/AppLayout'
 import { RedirectIfAuthed, RequireAuth } from '@/features/auth/RequireAuth'
@@ -9,7 +9,7 @@ export const router = createBrowserRouter([
     errorElement: <RouteErrorPage />,
     hydrateFallbackElement: <PageLoader />,
     children: [
-      { path: '/', element: <Navigate to="/app" replace /> },
+      { path: '/', lazy: () => import('@/features/landing/LandingPage').then((m) => ({ Component: m.LandingPage })) },
       {
         element: <RedirectIfAuthed />,
         children: [
