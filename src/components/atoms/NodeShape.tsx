@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { memo, useId } from 'react'
 import { NODE_KIND_META } from '@/lib/graph-kinds'
 import type { NodeKind } from '@/types/graph'
 
@@ -9,13 +9,13 @@ interface NodeShapeProps {
   title?: string
 }
 
-function ShapeBody({ kind, r, c }: { kind: NodeKind; r: number; c: string }) {
+function ShapeBody({ kind, r, c, gid }: { kind: NodeKind; r: number; c: string; gid: string }) {
   switch (kind) {
     case 'main':
       return (
         <>
           <circle r={r * 1.35} fill="none" stroke={c} strokeOpacity={0.3} />
-          <circle r={r} fill={`url(#rh-sphere-${kind})`} />
+          <circle r={r} fill={`url(#${gid})`} />
         </>
       )
     case 'sub':
@@ -26,7 +26,7 @@ function ShapeBody({ kind, r, c }: { kind: NodeKind; r: number; c: string }) {
         </>
       )
     case 'concept':
-      return <circle r={r * 0.8} fill={`url(#rh-sphere-${kind})`} />
+      return <circle r={r * 0.8} fill={`url(#${gid})`} />
     case 'question':
       return (
         <>
@@ -54,6 +54,7 @@ function ShapeBody({ kind, r, c }: { kind: NodeKind; r: number; c: string }) {
 export const NodeShape = memo(function NodeShape({ kind, size = 14, className, title }: NodeShapeProps) {
   const c = NODE_KIND_META[kind].color
   const r = 10
+  const gid = `rh-sphere${useId().replace(/:/g, '')}`
   return (
     <svg
       viewBox="-14 -14 28 28"
@@ -66,13 +67,13 @@ export const NodeShape = memo(function NodeShape({ kind, size = 14, className, t
       focusable="false"
     >
       <defs>
-        <radialGradient id={`rh-sphere-${kind}`} cx="38%" cy="35%" r="70%">
+        <radialGradient id={gid} cx="38%" cy="35%" r="70%">
           <stop offset="0" stopColor="#fff" stopOpacity={0.9} />
           <stop offset="0.35" stopColor={c} />
           <stop offset="1" stopColor={c} stopOpacity={0.6} />
         </radialGradient>
       </defs>
-      <ShapeBody kind={kind} r={r} c={c} />
+      <ShapeBody kind={kind} r={r} c={c} gid={gid} />
     </svg>
   )
 })
