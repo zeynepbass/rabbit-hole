@@ -1,6 +1,6 @@
 import { Background, BackgroundVariant, ConnectionMode, MiniMap, NodeToolbar, Position, ReactFlow, type IsValidConnection, type OnConnect } from '@xyflow/react'
 import { Crosshair, Link2, MoreHorizontal, Pencil, Plus } from 'lucide-react'
-import { useCallback, useState, type MouseEvent as ReactMouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { toast } from 'sonner'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { NODE_KIND_META } from '@/lib/graph-kinds'
@@ -119,6 +119,50 @@ export function EditorCanvas({ actions, showMinimap, onOpenNotes }: EditorCanvas
     [actions, readOnly],
   )
 
+  const longPress = useRef<{ timer: ReturnType<typeof setTimeout>; x: number; y: number } | null>(null)
+  const longPressFired = useRef(false)
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = wrapperRef.current
+    if (!el) return
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!longPressFired.current) return
+      longPressFired.current = false
+      e.preventDefault()
+    }
+    el.addEventListener('touchend', onTouchEnd, { passive: false })
+    return () => el.removeEventListener('touchend', onTouchEnd)
+  }, [])
+  const cancelLongPress = () => {
+    if (longPress.current) clearTimeout(longPress.current.timer)
+    longPress.current = null
+  }
+  const onPointerDownCapture = (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'touch') return
+    cancelLongPress()
+    const target = e.target instanceof Element ? e.target : null
+    const nodeEl = target?.closest<HTMLElement>('.react-flow__node')
+    const { clientX: x, clientY: y } = e
+    longPress.current = {
+      x,
+      y,
+      timer: setTimeout(() => {
+        longPress.current = null
+        longPressFired.current = true
+        const id = nodeEl?.dataset.id
+        if (id) {
+          useEditorStore.getState().select(id)
+          setMenuTarget({ type: 'node', id })
+        } else if (!readOnly) setMenuTarget({ type: 'pane', x, y })
+        else return
+        ;(nodeEl ?? target)?.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: x, clientY: y }))
+      }, 550),
+    }
+  }
+  const onPointerMoveCapture = (e: ReactPointerEvent) => {
+    if (longPress.current && Math.hypot(e.clientX - longPress.current.x, e.clientY - longPress.current.y) > 10) cancelLongPress()
+  }
+
   const openMoreMenu = (id: string, el: HTMLElement) => {
     setMenuTarget({ type: 'node', id })
     const rect = el.getBoundingClientRect()
@@ -127,7 +171,15 @@ export function EditorCanvas({ actions, showMinimap, onOpenNotes }: EditorCanvas
 
   return (
     <EditorContextMenu target={menuTarget} actions={actions} onOpenNotes={onOpenNotes}>
-      <div className="absolute inset-0" onDoubleClick={onDoubleClick}>
+      <div
+        ref={wrapperRef}
+        className="absolute inset-0"
+        onDoubleClick={onDoubleClick}
+        onPointerDownCapture={onPointerDownCapture}
+        onPointerMoveCapture={onPointerMoveCapture}
+        onPointerUpCapture={cancelLongPress}
+        onPointerCancelCapture={cancelLongPress}
+      >
         <ArrowMarkers />
         <ReactFlow<TopicNode, RelationEdge>
           className={cn('rh-flow', tool === 'pan' && 'rh-flow--pan', tool === 'connect' && 'rh-flow--connect')}
