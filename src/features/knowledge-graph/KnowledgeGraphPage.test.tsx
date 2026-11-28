@@ -10,7 +10,7 @@ const routes = [{ path: '/app/maps/:mapId', element: <KnowledgeGraphPage /> }]
 describe('KnowledgeGraphPage', () => {
   beforeEach(signInDemo)
 
-  it('loads the saved graph into an editable canvas', async () => {
+  it('kayıtlı grafı düzenlenebilir tuvale yükler', async () => {
     renderRoutes(routes, '/app/maps/map_zihin')
     expect(await screen.findByText('23 düğüm · 28 bağlantı')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Zihnin Kısayolları' })).toBeInTheDocument()
@@ -18,7 +18,7 @@ describe('KnowledgeGraphPage', () => {
     expect(screen.getByRole('button', { name: 'Geri al' })).toBeDisabled()
   })
 
-  it('opens the detail panel and the accessible topic list', async () => {
+  it('detay panelini ve erişilebilir konu listesini açar', async () => {
     renderRoutes(routes, '/app/maps/map_zihin')
     await screen.findByText('23 düğüm · 28 bağlantı')
     await userEvent.click(screen.getByRole('button', { name: 'Konu listesi' }))
@@ -28,13 +28,13 @@ describe('KnowledgeGraphPage', () => {
     expect(screen.getByText(/İlişkili konular · 6/)).toBeInTheDocument()
   })
 
-  it('opens other users’ public maps in read-only mode', async () => {
+  it('diğer kullanıcıların herkese açık haritalarını salt okunur modda açar', async () => {
     renderRoutes(routes, '/app/maps/map_bilinc')
     expect(await screen.findByRole('button', { name: /Kopyala ve düzenle/ })).toBeInTheDocument()
     expect(useEditorStore.getState().readOnly).toBe(true)
   })
 
-  it('shows an error for maps that do not exist', async () => {
+  it('var olmayan haritalar için hata gösterir', async () => {
     renderRoutes(routes, '/app/maps/yok')
     expect(await screen.findByRole('heading', { name: 'Harita açılamadı' })).toBeInTheDocument()
   })

@@ -12,16 +12,16 @@ function loadPsychology(readOnly = false) {
   return g
 }
 
-describe('editor store', () => {
+describe('editör deposu', () => {
   beforeEach(() => loadPsychology())
 
-  it('loads nodes and edges as React Flow elements', () => {
+  it('düğümleri ve kenarları React Flow öğeleri olarak yükler', () => {
     expect(store().nodes).toHaveLength(23)
     expect(store().edges).toHaveLength(28)
     expect(store().nodes[0].type).toBe('topic')
   })
 
-  it('adds a node connected to its parent with an inferred relation and starts inline naming', () => {
+  it('çıkarılan ilişkiyle üst düğüme bağlı bir düğüm ekler ve satır içi adlandırmayı başlatır', () => {
     const id = store().addNode({ kind: 'question', position: { x: 0, y: 0 }, connectFrom: 'psy-s2' })
     expect(store().nodes).toHaveLength(24)
     expect(store().edges.at(-1)).toMatchObject({ source: 'psy-s2', target: id, data: { kind: 'questions' } })
@@ -29,7 +29,7 @@ describe('editor store', () => {
     expect(store().selectedId).toBe(id)
   })
 
-  it('updates node data and ignores no-op updates in history', () => {
+  it('düğüm verisini günceller, değişiklik yapmayan güncellemeleri geçmişe yazmaz', () => {
     store().updateNode('psy-s2', { label: 'Karar Bilimi' })
     expect(store().nodes.find((n) => n.id === 'psy-s2')?.data.label).toBe('Karar Bilimi')
     const past = store().past.length
@@ -37,14 +37,14 @@ describe('editor store', () => {
     expect(store().past.length).toBe(past)
   })
 
-  it('deletes nodes together with their connected edges', () => {
+  it('düğümleri bağlı kenarlarıyla birlikte siler', () => {
     const removedEdges = store().deleteNodes(['psy-s2'])
     expect(removedEdges).toBe(6)
     expect(store().nodes.some((n) => n.id === 'psy-s2')).toBe(false)
     expect(store().edges.some((e) => e.source === 'psy-s2' || e.target === 'psy-s2')).toBe(false)
   })
 
-  it('blocks self, duplicate and reverse-duplicate connections', () => {
+  it('kendine, yinelenen ve ters yönde yinelenen bağlantıları engeller', () => {
     expect(store().connect('psy-m', 'psy-m')).toEqual({ ok: false, reason: 'Bir düğüm kendisine bağlanamaz.' })
     expect(store().connect('psy-m', 'psy-s1').ok).toBe(false)
     expect(store().connect('psy-s1', 'psy-m').ok).toBe(false)
@@ -52,14 +52,14 @@ describe('editor store', () => {
     expect(store().edges).toHaveLength(29)
   })
 
-  it('opens a pending connection with the inferred kind and confirms with a chosen kind', () => {
+  it('bekleyen bağlantıyı çıkarılan türle açar ve seçilen türle onaylar', () => {
     expect(store().requestConnection('psy-c1', 'psy-q1').ok).toBe(true)
     expect(store().pendingConnection).toMatchObject({ kind: 'questions' })
     expect(store().confirmConnection('related')).toBeNull()
     expect(store().edges.at(-1)?.data?.kind).toBe('related')
   })
 
-  it('changes and deletes edges', () => {
+  it('kenarları değiştirir ve siler', () => {
     const edge = store().edges[0]
     store().setEdgeKind(edge.id, 'leads')
     expect(store().edges[0].data?.kind).toBe('leads')
@@ -67,7 +67,7 @@ describe('editor store', () => {
     expect(store().edges).toHaveLength(27)
   })
 
-  it('undoes and redoes a sequence of operations', () => {
+  it('bir dizi işlemi geri alır ve yineler', () => {
     store().addNode({ kind: 'concept', position: { x: 1, y: 1 }, label: 'A' })
     store().deleteNodes(['psy-m'])
     expect(store().nodes).toHaveLength(23)
@@ -82,7 +82,7 @@ describe('editor store', () => {
     expect(store().future).toHaveLength(0)
   })
 
-  it('records a drag as a single history entry', () => {
+  it('bir sürüklemeyi tek geçmiş kaydı olarak tutar', () => {
     store().beginDrag()
     for (let i = 1; i <= 5; i++) {
       store().applyNodeChanges(new NodeChangeset<TopicNode>([{ id: 'psy-m', type: 'position', position: { x: i * 10, y: 0 }, dragging: true }]))
@@ -93,7 +93,7 @@ describe('editor store', () => {
     expect(store().nodes.find((n) => n.id === 'psy-m')?.position).toEqual({ x: 0, y: 0 })
   })
 
-  it('computes focus neighbourhood, active edges and search matches', () => {
+  it('odak komşuluğunu, etkin kenarları ve arama eşleşmelerini hesaplar', () => {
     store().select('psy-s2')
     expect(store().activeEdgeIds.size).toBe(6)
     store().toggleFocusMode()
@@ -103,7 +103,7 @@ describe('editor store', () => {
     expect(store().matches).toEqual(['psy-s2', 'psy-r1', 'psy-r2'])
   })
 
-  it('refuses mutations in read-only mode', () => {
+  it('salt okunur modda değişiklikleri reddeder', () => {
     loadPsychology(true)
     expect(store().addNode({ kind: 'concept', position: { x: 0, y: 0 } })).toBeNull()
     expect(store().connect('psy-c1', 'psy-c9').ok).toBe(false)
@@ -111,7 +111,7 @@ describe('editor store', () => {
     expect(store().nodes).toHaveLength(23)
   })
 
-  it('stays fast with large graphs', () => {
+  it('büyük graflarda hızlı kalır', () => {
     const ts = '2026-11-27T00:00:00Z'
     const nodes: GraphNodeRecord[] = Array.from({ length: 1200 }, (_, i) => ({
       id: `n${i}`,

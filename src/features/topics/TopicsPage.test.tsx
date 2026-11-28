@@ -10,10 +10,10 @@ const routes = [
   { path: '/app/topics/:topicId', element: <TopicDetailPage /> },
 ]
 
-describe('Topics', () => {
+describe('Konular', () => {
   beforeEach(signInDemo)
 
-  it('filters by search, category and favourites', async () => {
+  it('arama, kategori ve favorilere göre filtreler', async () => {
     renderRoutes(routes, '/app/topics')
     expect(await screen.findByRole('link', { name: 'Karar Verme' })).toBeInTheDocument()
     await userEvent.selectOptions(screen.getByLabelText('Kategoriye göre filtrele'), 'Felsefe')
@@ -26,7 +26,7 @@ describe('Topics', () => {
     expect(screen.getByText('Eşleşen konu yok')).toBeInTheDocument()
   })
 
-  it('creates a topic with validation', async () => {
+  it('doğrulamayla konu oluşturur', async () => {
     renderRoutes(routes, '/app/topics')
     await userEvent.click(await screen.findByRole('button', { name: 'Yeni konu' }))
     const dialog = await screen.findByRole('dialog')
@@ -38,7 +38,7 @@ describe('Topics', () => {
     expect(await screen.findByRole('link', { name: 'Ayna Nöronlar' })).toBeInTheDocument()
   })
 
-  it('links and unlinks related topics on the detail page', async () => {
+  it('detay sayfasında ilgili konuları bağlar ve bağlantıyı kaldırır', async () => {
     renderRoutes(routes, '/app/topics/tp_entropi')
     expect(await screen.findByRole('heading', { name: 'Entropi' })).toBeInTheDocument()
     expect(screen.getByText('İlişkili konular · 1')).toBeInTheDocument()

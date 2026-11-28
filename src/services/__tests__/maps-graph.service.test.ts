@@ -6,14 +6,14 @@ import { signInDemo } from './helpers'
 describe('mapsService + graphService', () => {
   beforeEach(signInDemo)
 
-  it('lists the demo user maps with counts derived from stored graphs', async () => {
+  it('demo kullanıcının haritalarını kayıtlı graflardan türetilen sayılarla listeler', async () => {
     const maps = await mapsService.listMine()
     const zihin = maps.find((m) => m.id === 'map_zihin')
     expect(zihin).toMatchObject({ nodeCount: 23, edgeCount: 28 })
     expect(maps.every((m) => m.ownerId === 'u_zeynep')).toBe(true)
   })
 
-  it('creates a map with a starter node, saves the graph and reloads it', async () => {
+  it('başlangıç düğümüyle harita oluşturur, grafı kaydeder ve yeniden yükler', async () => {
     const map = await mapsService.create({ title: 'Kara Delikler', description: '', category: 'Bilim', visibility: 'private', cover: { type: 'constellation', seed: 3 } })
     const loaded = await graphService.load(map.id)
     expect(loaded.nodes).toHaveLength(1)
@@ -26,7 +26,7 @@ describe('mapsService + graphService', () => {
     expect((await mapsService.get(map.id)).edgeCount).toBe(1)
   })
 
-  it('updates and deletes owned maps but forbids editing others', async () => {
+  it('sahip olunan haritaları günceller ve siler, başkalarınınkini düzenlemeyi engeller', async () => {
     const updated = await mapsService.update('map_zihin', { title: 'Zihnin Kestirmeleri' })
     expect(updated.title).toBe('Zihnin Kestirmeleri')
     await expect(mapsService.update('map_bilinc', { title: 'x' })).rejects.toThrow('yetkin yok')
@@ -34,7 +34,7 @@ describe('mapsService + graphService', () => {
     await expect(mapsService.get('map_stoa')).rejects.toThrow('bulunamadı')
   })
 
-  it('hides private maps of other users', async () => {
+  it('diğer kullanıcıların özel haritalarını gizler', async () => {
     await authService.logout()
     await authService.register({ name: 'Başka', username: 'baska', email: 'baska@example.com', password: 'Merak2026!' })
     await expect(mapsService.get('map_zihin')).rejects.toThrow('yetkin yok')
@@ -46,12 +46,12 @@ describe('mapsService + graphService', () => {
 describe('parseGraphFile', () => {
   const node = (id: string) => ({ id, position: { x: 0, y: 0 }, data: { label: id, kind: 'concept', createdAt: 'x', updatedAt: 'x' } })
 
-  it('accepts a valid export', () => {
+  it('geçerli bir dışa aktarımı kabul eder', () => {
     const doc = parseGraphFile(JSON.stringify({ version: 1, nodes: [node('a'), node('b')], edges: [{ id: 'e', source: 'a', target: 'b', data: { kind: 'related' } }] }))
     expect(doc.nodes).toHaveLength(2)
   })
 
-  it('rejects invalid JSON, unknown kinds and dangling edges', () => {
+  it('geçersiz JSON\'u, bilinmeyen türleri ve boşta kalan kenarları reddeder', () => {
     expect(() => parseGraphFile('{nope')).toThrow('JSON')
     expect(() => parseGraphFile(JSON.stringify({ version: 1, nodes: [{ ...node('a'), data: { ...node('a').data, kind: 'planet' } }], edges: [] }))).toThrow()
     expect(() => parseGraphFile(JSON.stringify({ version: 1, nodes: [node('a')], edges: [{ id: 'e', source: 'a', target: 'zz', data: { kind: 'related' } }] }))).toThrow('var olmayan')

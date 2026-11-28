@@ -14,14 +14,14 @@ describe('LoginPage', () => {
     { element: <RequireAuth />, children: [{ path: '/app/maps', element: <h1>Haritalarım sayfası</h1> }] },
   ]
 
-  it('shows validation errors for empty fields', async () => {
+  it('boş alanlar için doğrulama hatalarını gösterir', async () => {
     renderRoutes(routes, '/login')
     await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }))
     expect(await screen.findByText('E-posta adresini yaz.')).toBeInTheDocument()
     expect(screen.getByLabelText('E-posta')).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('shows a server error for wrong credentials', async () => {
+  it('yanlış bilgilerde sunucu hatası gösterir', async () => {
     renderRoutes(routes, '/login')
     await userEvent.type(screen.getByLabelText('E-posta'), 'demo@rabbithole.app')
     await userEvent.type(screen.getByLabelText('Şifre'), 'yanlis-sifre')
@@ -29,7 +29,7 @@ describe('LoginPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('E-posta ya da şifre hatalı.')
   })
 
-  it('redirects to the protected page after signing in with the demo account', async () => {
+  it('demo hesabıyla giriş yaptıktan sonra korumalı sayfaya yönlendirir', async () => {
     renderRoutes(routes, '/app/maps')
     await userEvent.click(await screen.findByRole('button', { name: 'Demo bilgileriyle doldur' }))
     await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }))
@@ -38,7 +38,7 @@ describe('LoginPage', () => {
 })
 
 describe('safeNext', () => {
-  it('only allows in-app redirects', () => {
+  it('yalnızca uygulama içi yönlendirmelere izin verir', () => {
     expect(safeNext('/app/maps')).toBe('/app/maps')
     expect(safeNext('https://evil.example')).toBe('/app')
     expect(safeNext(null)).toBe('/app')
