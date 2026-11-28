@@ -10,6 +10,18 @@ import type { TopicNode } from '../types'
 const LABEL_TIER: Record<NodeKind, number> = { main: 0, sub: 1, concept: 2, question: 2, discovery: 2, reference: 2 }
 const HANDLE_POSITIONS = [Position.Top, Position.Right, Position.Bottom, Position.Left]
 
+const LABEL_BASE = 'inline-block rounded-full px-2 py-0.5 font-sans text-[12.5px] font-medium text-t2 [text-shadow:0_0_4px_var(--color-void),0_0_2px_var(--color-void),0_0_1px_var(--color-void)]'
+const LABEL_KIND: Record<NodeKind, string> = {
+  main: 'font-serif text-[17px] text-[#f4f1ea]',
+  sub: 'font-semibold text-[#e3e6f2]',
+  concept: '',
+  question: 'italic',
+  discovery: '',
+  reference: '',
+}
+const LABEL_SELECTED = 'bg-t1 font-semibold text-deep [text-shadow:none]'
+const LABEL_MATCH = 'bg-[#2a2114] text-ember shadow-[0_0_0_1px_rgba(242,184,102,.5)] [text-shadow:none]'
+
 function Shape({ kind, r }: { kind: NodeKind; r: number }) {
   const c = NODE_KIND_META[kind].color
   const gid = `rh-g-${kind}`
@@ -112,11 +124,24 @@ export const TopicNodeView = memo(function TopicNodeView({ id, data, selected }:
 
   return (
     <div
-      className={cn('rh-node group relative', dimmed && 'opacity-[.22]', connecting && 'rh-node--target')}
+      className={cn(
+        'group relative grid place-items-center transition-[opacity,scale] duration-200 ease-rh',
+        String.raw`in-[.react-flow\_\_node.dragging]:scale-106`,
+        String.raw`in-[.react-flow\_\_node:focus-visible]:[&>svg]:drop-shadow-[0_0_6px_rgba(92,225,230,.9)]`,
+        dimmed && 'opacity-[.22]',
+      )}
       style={{ width: box, height: box, ['--rh-c' as string]: meta.color }}
       data-kind={data.kind}
     >
-      <span aria-hidden="true" className="rh-halo" style={{ width: r * (data.kind === 'main' ? 7.2 : 5.6), height: r * (data.kind === 'main' ? 7.2 : 5.6) }} />
+      <span
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute top-1/2 left-1/2 -translate-1/2 rounded-full transition-[opacity,scale] duration-150 ease-out',
+          'bg-[radial-gradient(circle,color-mix(in_srgb,var(--rh-c)_50%,transparent)_0%,color-mix(in_srgb,var(--rh-c)_12%,transparent)_45%,transparent_70%)]',
+          String.raw`group-hover:scale-125 group-hover:opacity-90 in-[.react-flow\_\_node.selected]:scale-125 in-[.react-flow\_\_node.selected]:opacity-90`,
+          data.kind === 'main' ? 'opacity-90' : 'opacity-55',
+        )}
+        style={{ width: r * (data.kind === 'main' ? 7.2 : 5.6), height: r * (data.kind === 'main' ? 7.2 : 5.6) }} />
       <svg width={box} height={box} viewBox={`${-extent} ${-extent} ${box} ${box}`} className="relative overflow-visible" aria-hidden="true">
         <Shape kind={data.kind} r={r} />
         {selected || isConnectSource ? <circle r={ring} fill="none" stroke={isConnectSource ? '#F2B866' : '#EEECF5'} strokeWidth={1.5} strokeDasharray={isConnectSource ? '4 3' : undefined} /> : null}
@@ -129,7 +154,18 @@ export const TopicNodeView = memo(function TopicNodeView({ id, data, selected }:
         <circle r={r + 6} fill="none" stroke={meta.color} strokeOpacity={0.7} strokeWidth={1.2} className="opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
       </svg>
       {HANDLE_POSITIONS.map((p) => (
-        <Handle key={p} id={p} type="source" position={p} className="rh-handle" style={{ [p]: extent - ring }} />
+        <Handle
+          key={p}
+          id={p}
+          type="source"
+          position={p}
+          style={{ [p]: extent - ring }}
+          className={cn(
+            '!size-[9px] !min-h-0 !min-w-0 !border-[1.3px] !border-t1 !bg-deep opacity-0 transition-opacity duration-150 pointer-coarse:!size-4',
+            String.raw`group-hover:opacity-100 in-[.react-flow\_\_node.selected]:opacity-100 [&.connectingto]:!bg-ember`,
+            connecting && '!border-ember opacity-100',
+          )}
+        />
       ))}
       <div
         className={cn(
@@ -144,12 +180,7 @@ export const TopicNodeView = memo(function TopicNodeView({ id, data, selected }:
           </span>
         ) : (
           <span
-            className={cn(
-              'rh-label',
-              `rh-label--${data.kind}`,
-              selected && 'rh-label--selected',
-              matched && !selected && 'rh-label--match',
-            )}
+            className={cn(LABEL_BASE, LABEL_KIND[data.kind], selected && LABEL_SELECTED, matched && !selected && LABEL_MATCH)}
           >
             {data.label}
           </span>

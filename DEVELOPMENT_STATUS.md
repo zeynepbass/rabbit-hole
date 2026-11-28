@@ -45,6 +45,10 @@ Son çalıştırma: `npm run check`
 
 > Not: axe-core ile otomatik WCAG taraması yapılamadı (aracın indirilmesi bu oturumda izinli değildi). Yukarıdaki denetim projeye özel yazılmış bir DOM kontrolüdür; tam bir WCAG denetimi yerine geçmez.
 
+## Stil yaklaşımı
+
+Tüm bileşenler Tailwind CSS sınıflarıyla yazılmıştır. Editöre özel düz CSS dosyası (`editor.css`) kaldırıldı; React Flow iç öğelerine ait stiller Tailwind keyfi varyantlarıyla (`[&_.react-flow\_\_pane]:…`, `in-[.react-flow\_\_node.selected]:…`) bileşenlere taşındı. `src/index.css` yalnızca Tailwind v4 yapılandırmasıdır.
+
 ## Bu süreçte bulunup düzeltilen hatalar
 
 - Yeni düğümün satır içi adlandırma alanı odak alamıyordu (React Flow, ölçülene kadar düğümü `visibility:hidden` tutuyor) → odak, görünür olana kadar yeniden deneniyor.
@@ -74,6 +78,7 @@ Her özellik ayrı bir dalda geliştirildi, `npm run check` geçtikten sonra `--
 | `feature/landing-page` | birleştirildi |
 | `feature/responsive-accessibility` | birleştirildi |
 | `docs/readme` | birleştirildi |
+| `refactor/tailwind-styles` | birleştirildi |
 
 ### Commit yazarlığı
 

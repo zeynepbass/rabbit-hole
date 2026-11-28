@@ -31,7 +31,7 @@ export const RelationEdgeView = memo(function RelationEdgeView({ id, source, tar
 
   return (
     <>
-      {highlighted && !dimmed ? <path d={path} fill="none" stroke={color} strokeWidth={6} opacity={0.25} className="rh-edge-glow" /> : null}
+      {highlighted && !dimmed ? <path d={path} fill="none" stroke={color} strokeWidth={6} opacity={0.25} className="blur-[2.4px]" /> : null}
       <BaseEdge
         id={id}
         path={path}
