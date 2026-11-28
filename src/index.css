@@ -76,17 +76,6 @@
 }
 
 @layer base {
-  html {
-    color-scheme: dark;
-    background: var(--color-void);
-  }
-  body {
-    @apply bg-void font-sans text-[15px] leading-[1.55] text-t1 antialiased;
-    min-height: 100dvh;
-  }
-  ::selection {
-    background: rgba(92, 225, 230, 0.3);
-  }
   :focus-visible {
     outline: none;
     box-shadow:

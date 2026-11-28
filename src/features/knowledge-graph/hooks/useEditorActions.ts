@@ -16,14 +16,14 @@ export function useEditorActions() {
       const node = store().nodes.find((n) => n.id === id)
       if (!node) return
       if (select) store().select(id)
-      const canvas = document.querySelector('.rh-flow')
+      const canvas = document.querySelector('.react-flow')
       const zoom = rf.getZoom()
       if (!canvas?.clientWidth || !Number.isFinite(zoom)) return
       void rf.setCenter(node.position.x, node.position.y, { zoom: Math.max(zoom, 0.9), duration: CAMERA_MS })
     }
 
     const viewportCenter = () => {
-      const el = document.querySelector('.rh-flow')
+      const el = document.querySelector('.react-flow')
       const rect = el?.getBoundingClientRect()
       if (!rect) return { x: 0, y: 0 }
       return rf.screenToFlowPosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })

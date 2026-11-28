@@ -103,7 +103,7 @@ Görüntüler doğrudan çalışan uygulamadan alınmıştır.
 | Alan | Teknoloji |
 |---|---|
 | Çatı | React 19, TypeScript (strict), Vite 8 |
-| Stil | Tailwind CSS 4 (`@theme` tasarım tokenları), shadcn/ui yaklaşımıyla Radix UI temel bileşenleri |
+| Stil | Yalnızca Tailwind CSS 4 sınıfları; shadcn/ui yapısında (`components.json`, `src/components/ui`) Radix UI bileşenleri. Ayrı bir CSS dosyası yok: `src/index.css` yalnızca Tailwind v4'ün yapılandırma dosyasıdır (`@theme` tokenları, `@utility` tipografi yardımcıları). React Flow'un kendi `base.css` dosyası kütüphane gereği içe aktarılır. |
 | Graf | @xyflow/react (React Flow) v13 |
 | Yönlendirme | React Router 7 (rota bazlı lazy loading) |
 | Veri | TanStack Query 5, Zustand 5 (graf editörü durumu) |

@@ -182,7 +182,16 @@ export function EditorCanvas({ actions, showMinimap, onOpenNotes }: EditorCanvas
       >
         <ArrowMarkers />
         <ReactFlow<TopicNode, RelationEdge>
-          className={cn('rh-flow', tool === 'pan' && 'rh-flow--pan', tool === 'connect' && 'rh-flow--connect')}
+          className={cn(
+            'bg-void [--xy-background-color:transparent]',
+            String.raw`[&_.react-flow\_\_pane]:!cursor-default [&_.react-flow\_\_node]:rounded-full [&_.react-flow\_\_node:focus-visible]:!shadow-none [&_.react-flow\_\_node:focus-visible]:!outline-none`,
+            String.raw`[&_.react-flow\_\_edge.selectable:hover_.react-flow\_\_edge-path]:!stroke-[2.4px]`,
+            String.raw`[&_.react-flow\_\_selection]:!border [&_.react-flow\_\_selection]:!border-dashed [&_.react-flow\_\_selection]:!border-cyan/60 [&_.react-flow\_\_selection]:!bg-cyan/6`,
+            String.raw`[&_.react-flow\_\_nodesselection-rect]:!border [&_.react-flow\_\_nodesselection-rect]:!border-dashed [&_.react-flow\_\_nodesselection-rect]:!border-cyan/60 [&_.react-flow\_\_nodesselection-rect]:!bg-cyan/6`,
+            String.raw`[&_.react-flow\_\_attribution]:!bg-transparent [&_.react-flow\_\_attribution]:!text-[9px] [&_.react-flow\_\_attribution_a]:!text-t3`,
+            tool === 'pan' && String.raw`[&_.react-flow\_\_pane]:!cursor-grab`,
+            tool === 'connect' && String.raw`[&_.react-flow\_\_node]:!cursor-crosshair [&_.react-flow\_\_pane]:!cursor-crosshair`,
+          )}
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
@@ -238,7 +247,7 @@ export function EditorCanvas({ actions, showMinimap, onOpenNotes }: EditorCanvas
               maskStrokeColor="#5CE1E6"
               maskStrokeWidth={1.5}
               style={{ width: 206, height: 136 }}
-              className="!bottom-4 !left-4 hidden md:block"
+              className="!bottom-4 !left-4 hidden overflow-hidden rounded-r3 border border-b1 !bg-s1 md:block"
             />
           ) : null}
           <QuickActions actions={actions} onMore={openMoreMenu} />
