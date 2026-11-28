@@ -129,7 +129,7 @@ export function MyMapsPage() {
 
       <section aria-live="polite" aria-busy={isPending} className="mt-6">
         {isPending ? (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {Array.from({ length: 6 }, (_, i) => (
               <Skeleton key={i} className="h-72 rounded-r3" />
             ))}
@@ -150,7 +150,7 @@ export function MyMapsPage() {
         ) : visible.length === 0 ? (
           <EmptyState title="Eşleşen harita yok" description="Farklı bir arama ya da filtre dene." action={<Button onClick={() => { setQuery(''); setTab('all') }}>Filtreleri temizle</Button>} />
         ) : layout === 'grid' ? (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {visible.map((m) => (
               <li key={m.id}>
                 <MapCard map={m} {...actions} />

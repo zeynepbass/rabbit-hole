@@ -101,7 +101,7 @@ function JourneyView({ journey }: { journey: Journey }) {
         <JourneyPath stops={stops} position={pos} branches={suggestions.filter((s) => s.topic.slug !== next?.slug)} onSelect={go} />
       </div>
 
-      <div className="grid flex-1 gap-8 px-4 pb-10 sm:px-8 lg:grid-cols-[280px_1fr_320px] lg:px-10">
+      <div className="grid grid-cols-1 flex-1 gap-8 px-4 pb-10 sm:px-8 lg:grid-cols-[280px_1fr_320px] lg:px-10">
         <aside className="order-2 lg:order-1" aria-label="İlişkili kavramlar">
           <h2 className="eyebrow mb-3">İlişkili kavramlar</h2>
           <ul className="flex flex-col gap-2">

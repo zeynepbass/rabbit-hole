@@ -1,6 +1,6 @@
 import { createId } from '@/lib/id'
 import type { KnowledgeMap, MapCategory, MapCover, Visibility } from '@/types/domain'
-import type { GraphDocument } from '@/types/graph'
+import type { GraphDocument, NodeKind } from '@/types/graph'
 import { currentUserId } from './auth.service'
 import { db, ready } from './db'
 import { ForbiddenError, mockLatency, NotFoundError } from './latency'
@@ -37,21 +37,25 @@ export function sortMaps(maps: KnowledgeMap[], sort: MapSort) {
   }
 }
 
-function starterGraph(map: KnowledgeMap): GraphDocument {
+export interface StarterOptions {
+  rootKind?: Extract<NodeKind, 'main' | 'question'>
+  reference?: string
+}
+
+function starterGraph(map: KnowledgeMap, options: StarterOptions = {}): GraphDocument {
   const now = new Date().toISOString()
-  return {
-    mapId: map.id,
-    version: 1,
-    savedAt: now,
-    edges: [],
-    nodes: [
-      {
-        id: createId('n'),
-        position: { x: 0, y: 0 },
-        data: { label: map.title, kind: 'main', description: map.description, createdAt: now, updatedAt: now, size: 'M', status: 'exploring' },
-      },
-    ],
+  const base = { createdAt: now, updatedAt: now, size: 'M' as const, status: 'exploring' as const }
+  const rootId = createId('n')
+  const nodes: GraphDocument['nodes'] = [
+    { id: rootId, position: { x: 0, y: 0 }, data: { ...base, label: map.title, kind: options.rootKind ?? 'main', description: map.description } },
+  ]
+  const edges: GraphDocument['edges'] = []
+  if (options.reference) {
+    const refId = createId('n')
+    nodes.push({ id: refId, position: { x: 220, y: 120 }, data: { ...base, label: options.reference, kind: 'reference', sources: [options.reference] } })
+    edges.push({ id: createId('e'), source: rootId, target: refId, data: { kind: 'cites' } })
   }
+  return { mapId: map.id, version: 1, savedAt: now, nodes, edges }
 }
 
 function ownedMap(id: string) {
@@ -92,12 +96,14 @@ export const mapsService = {
     return map
   },
 
-  async create(input: MapInput): Promise<KnowledgeMap> {
+  async create(input: MapInput, options: StarterOptions = {}): Promise<KnowledgeMap> {
     await ready()
     await mockLatency()
     const now = new Date().toISOString()
-    const map: KnowledgeMap = { ...input, id: createId('map'), ownerId: currentUserId(), nodeCount: 1, edgeCount: 0, likes: 0, createdAt: now, updatedAt: now }
-    db.saveGraph(starterGraph(map))
+    const draft: KnowledgeMap = { ...input, id: createId('map'), ownerId: currentUserId(), nodeCount: 0, edgeCount: 0, likes: 0, createdAt: now, updatedAt: now }
+    const graph = starterGraph(draft, options)
+    const map = { ...draft, nodeCount: graph.nodes.length, edgeCount: graph.edges.length }
+    db.saveGraph(graph)
     db.save('maps', [map, ...db.all('maps')])
     return map
   },

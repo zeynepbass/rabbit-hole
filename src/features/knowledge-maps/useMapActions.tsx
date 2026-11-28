@@ -29,7 +29,7 @@ export function useMapActions({ onCreateClose }: { onCreateClose?: () => void } 
         onOpenChange={closeCreate}
         pending={create.isPending}
         onSubmit={async (values) => {
-          const map = await create.mutateAsync(values)
+          const map = await create.mutateAsync({ input: values })
           closeCreate(false)
           toast.success(`“${map.title}” oluşturuldu.`)
           void navigate(`/app/maps/${map.id}`)

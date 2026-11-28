@@ -73,7 +73,7 @@ export function JourneysPage() {
         </Button>
       </form>
 
-      <div className="mt-10 grid gap-10 xl:grid-cols-[1fr_420px]">
+      <div className="mt-10 grid grid-cols-1 gap-10 xl:grid-cols-[1fr_420px]">
         <div className="flex flex-col gap-10">
           <section aria-labelledby="my-journeys">
             <h2 id="my-journeys" className="h2">
@@ -120,7 +120,7 @@ export function JourneysPage() {
             <h2 id="featured-journeys" className="h2">
               Örnek yolculuklar
             </h2>
-            <ul className="mt-5 grid gap-3 md:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
               {FEATURED_JOURNEYS.map((f) => (
                 <li key={f.id} className="flex flex-col rounded-r3 border border-b1 bg-s1 p-5">
                   <p className="eyebrow">
