@@ -2,13 +2,12 @@ import { Plus, Search } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { LogoMark } from '@/components/atoms/Logo'
 import { Tooltip } from '@/components/ui/tooltip'
-import { cn } from '@/lib/utils'
 import { NAV_ITEMS } from './nav-items'
 import { UserMenu } from './UserMenu'
 
 export function IconRail({ onOpenSearch }: { onOpenSearch: () => void }) {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[76px] shrink-0 flex-col items-center gap-2 border-r border-b1 bg-[#090B14] py-5 md:flex lg:hidden" aria-label="Ana gezinme">
+    <aside className="sticky top-0 hidden h-dvh w-[76px] shrink-0 flex-col items-center gap-2 border-r border-b1 bg-[#090B14] py-5 md:flex lg:hidden" aria-label="Kenar çubuğu">
       <Link to="/app" aria-label="RABBIT HOLE ana sayfa" className="mb-4 rounded-lg">
         <LogoMark size={32} />
       </Link>
@@ -17,7 +16,7 @@ export function IconRail({ onOpenSearch }: { onOpenSearch: () => void }) {
           <Search className="size-5" />
         </button>
       </Tooltip>
-      <nav>
+      <nav aria-label="Ana gezinme">
         <ul className="flex flex-col gap-1">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <li key={to}>
@@ -26,7 +25,7 @@ export function IconRail({ onOpenSearch }: { onOpenSearch: () => void }) {
                   to={to}
                   end={end}
                   aria-label={label}
-                  className={({ isActive }) => cn('grid size-11 place-items-center rounded-xl text-t2 hover:bg-s2 hover:text-t1', isActive && 'bg-cyan/12 text-cyan')}
+                  className="grid size-11 place-items-center rounded-xl text-t2 hover:bg-s2 hover:text-t1 aria-[current=page]:bg-cyan/12 aria-[current=page]:text-cyan"
                 >
                   <Icon className="size-5" />
                 </NavLink>

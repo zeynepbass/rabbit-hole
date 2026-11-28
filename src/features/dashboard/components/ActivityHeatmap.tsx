@@ -15,7 +15,7 @@ export const ActivityHeatmap = memo(function ActivityHeatmap({ activity }: { act
     return !prev || prev.getMonth() !== d.getMonth() ? monthFmt.format(d) : ''
   })
   return (
-    <figure>
+    <figure className="max-w-[440px]">
       <div role="img" aria-label={`Son ${HEATMAP_WEEKS} haftada ${activeDays} aktif gün, toplam ${total} etkinlik`} className="grid grid-flow-col grid-rows-7 gap-[5px]">
         {activity.map((d) => (
           <span key={d.date} title={`${formatDate(d.date)} · ${d.count} etkinlik`} className={`aspect-square rounded-[4px] ${LEVEL[Math.min(d.count, 4)]}`} />
