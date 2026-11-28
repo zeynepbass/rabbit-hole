@@ -28,6 +28,8 @@ export const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               { index: true, lazy: () => import('@/features/dashboard/DashboardPage').then((m) => ({ Component: m.DashboardPage })) },
+              { path: 'topics', lazy: () => import('@/features/topics/TopicsPage').then((m) => ({ Component: m.TopicsPage })) },
+              { path: 'topics/:topicId', lazy: () => import('@/features/topics/TopicDetailPage').then((m) => ({ Component: m.TopicDetailPage })) },
               { path: 'maps', lazy: () => import('@/features/knowledge-maps/MyMapsPage').then((m) => ({ Component: m.MyMapsPage })) },
             ],
           },
