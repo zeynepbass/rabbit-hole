@@ -66,7 +66,7 @@ function Section({ title, aside, children }: { title: string; aside?: ReactNode;
   return (
     <section className="border-b border-b1 px-5 py-5">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="eyebrow">{title}</h3>
+        <h2 className="eyebrow">{title}</h2>
         {aside}
       </div>
       {children}

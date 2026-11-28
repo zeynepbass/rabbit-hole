@@ -16,7 +16,7 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { data: history } = useDiscoveryHistory()
   const streak = history ? discoveryStreak(history) : 0
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-r border-b1 bg-[#090B14] px-4 pt-6 pb-4 lg:flex" aria-label="Ana gezinme">
+    <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 flex-col border-r border-b1 bg-[#090B14] px-4 pt-6 pb-4 lg:flex" aria-label="Kenar çubuğu">
       <Link to="/app" className="mb-6 rounded-lg px-2" aria-label="RABBIT HOLE ana sayfa">
         <Logo />
       </Link>
@@ -29,7 +29,7 @@ export function AppSidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
         <span className="flex-1 text-left">Ara</span>
         <Kbd>⌘K</Kbd>
       </button>
-      <nav>
+      <nav aria-label="Ana gezinme">
         <ul className="flex flex-col gap-1">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <li key={to}>

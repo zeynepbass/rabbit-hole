@@ -144,8 +144,8 @@ function Editor({ map, graph }: { map: KnowledgeMap; graph: GraphDocument }) {
           })
         }
       />
-      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onImportFile(e)} aria-hidden="true" tabIndex={-1} />
-      <div className="flex min-h-0 flex-1">
+      <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onImportFile(e)} aria-label="İçe aktarılacak JSON dosyası" tabIndex={-1} />
+      <main className="flex min-h-0 flex-1">
         <div id="rh-canvas" className="relative min-w-0 flex-1" tabIndex={-1}>
           <EditorCanvas
             actions={actions}
@@ -165,7 +165,7 @@ function Editor({ map, graph }: { map: KnowledgeMap; graph: GraphDocument }) {
           {listOpen ? <NodeListPanel actions={actions} onClose={() => setListOpen(false)} /> : null}
         </div>
         <NodePanel actions={actions} mapDescription={map.description} tab={panelTab} onTab={setPanelTab} />
-      </div>
+      </main>
       <EdgeKindDialog />
       <ConfirmDialog
         open={confirmReload}

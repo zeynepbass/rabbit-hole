@@ -127,7 +127,10 @@ export function MyMapsPage() {
         </div>
       </div>
 
-      <section aria-live="polite" aria-busy={isPending} className="mt-6">
+      <section aria-live="polite" aria-busy={isPending} aria-labelledby="maps-list-h" className="mt-6">
+        <h2 id="maps-list-h" className="sr-only">
+          Harita listesi
+        </h2>
         {isPending ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {Array.from({ length: 6 }, (_, i) => (
