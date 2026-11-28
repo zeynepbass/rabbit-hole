@@ -18,7 +18,7 @@ const routes = [
 describe('AppLayout', () => {
   beforeEach(signInDemo)
 
-  it('offers a skip link, landmark navigation and marks the current page', async () => {
+  it('atlama bağlantısı ve bölge gezinmesi sunar, geçerli sayfayı işaretler', async () => {
     renderRoutes(routes, '/app')
     expect(screen.getByRole('link', { name: 'İçeriğe geç' })).toHaveAttribute('href', '#main')
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main')
@@ -27,7 +27,7 @@ describe('AppLayout', () => {
     expect(within(navs[0]).getByRole('link', { name: 'Ana sayfa' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('opens the command palette with ⌘K and navigates with the keyboard', async () => {
+  it('⌘K ile komut paletini açar ve klavyeyle gezinir', async () => {
     renderRoutes(routes, '/app')
     await screen.findByRole('link', { name: /Zihnin Kısayolları/ })
     await userEvent.keyboard('{Meta>}k{/Meta}')

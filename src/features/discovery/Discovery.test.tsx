@@ -15,10 +15,10 @@ const routes = [
   { path: '/app/maps/:mapId', element: <h1>Editör</h1> },
 ]
 
-describe('Discovery journey', () => {
+describe('Keşif yolculuğu', () => {
   beforeEach(signInDemo)
 
-  it('walks the Psychology journey stop by stop and extends the chain', async () => {
+  it('Psikoloji yolculuğunu durak durak gezer ve zinciri uzatır', async () => {
     renderRoutes(routes, '/app/journeys/jr_onyargi')
     expect(await screen.findByRole('heading', { level: 2, name: 'Karar Verme' })).toBeInTheDocument()
     expect(screen.getByText('Durak 3 / 5')).toBeInTheDocument()
@@ -35,7 +35,7 @@ describe('Discovery journey', () => {
     expect(screen.getByText('Durak 6 / 6')).toBeInTheDocument()
   })
 
-  it('starts a featured journey from the journeys page', async () => {
+  it('yolculuklar sayfasından öne çıkan bir yolculuk başlatır', async () => {
     renderRoutes(routes, '/app/journeys')
     const featured = await screen.findByRole('region', { name: 'Örnek yolculuklar' })
     await userEvent.click(within(featured).getAllByRole('button', { name: /Bu yolculuğa çık/ })[1])
@@ -43,7 +43,7 @@ describe('Discovery journey', () => {
     expect(screen.getByText('Durak 1 / 4')).toBeInTheDocument()
   })
 
-  it('adds a discovered topic to a map', async () => {
+  it('keşfedilen bir konuyu haritaya ekler', async () => {
     renderRoutes(routes, '/app/discover/noroekonomi')
     expect(await screen.findByRole('heading', { level: 1, name: 'Nöroekonomi' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Haritama ekle' }))
@@ -55,7 +55,7 @@ describe('Discovery journey', () => {
     expect(graph.nodes.some((n) => n.data.label === 'Nöroekonomi')).toBe(true)
   })
 
-  it('shows discovery history with filters', async () => {
+  it('keşif geçmişini filtrelerle gösterir', async () => {
     renderRoutes(routes, '/app/journeys')
     expect(await screen.findByText('“Özgür irade bir yanılsama mı?”')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Keşifler' }))

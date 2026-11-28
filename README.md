@@ -1,6 +1,6 @@
 # RABBIT HOLE
 
-**Merakın haritası.** *Follow your curiosity. Discover your universe.*
+**Merakın haritası.** *Merakını izle, bilgi evrenini keşfet.*
 
 RABBIT HOLE, merak ettiğin bir konudan başlayarak bağlantılı fikirleri keşfedebildiğin ve kendi kişisel bilgi evrenini oluşturabildiğin interaktif bir bilgi keşif platformudur. Bir konu bir yıldız, her bağlantı bir yörüngedir:
 
@@ -18,6 +18,7 @@ Kullanıcı yalnızca içerik okumaz: haritasını kendisi kurar, fikirleri anla
 
 ## İçindekiler
 
+- [Kısaca](#kısaca)
 - [Projenin amacı](#projenin-amacı)
 - [Özellikler](#özellikler)
 - [Ekran görüntüleri](#ekran-görüntüleri)
@@ -28,6 +29,23 @@ Kullanıcı yalnızca içerik okumaz: haritasını kendisi kurar, fikirleri anla
 - [Geliştirme ve test komutları](#geliştirme-ve-test-komutları)
 - [Mock veri ve backend durumu](#mock-veri-ve-backend-durumu)
 - [Bilinen eksiklikler](#bilinen-eksiklikler)
+- [Lisans](#lisans)
+
+## Kısaca
+
+**Ne işe yarar?** Merak ettiğin bir konuyu tek başına bırakmak yerine onunla bağlantılı fikirleri bulmanı, bunları kendi bilgi haritanda toplamanı ve öğrenme yolculuğunu görsel olarak takip etmeni sağlar.
+
+**Nasıl çalışır?** Her harita bir bilgi grafıdır: konular, kavramlar, sorular ve kaynaklar düğümlerle; aralarındaki ilişkiler (*içerir, yol açar, sorgular…*) bağlantılarla gösterilir. Keşif kataloğu her konu için ilişkili yeni konular önerir; seçtiğin her öneri yolculuğuna yeni bir durak olarak eklenir. Tüm veriler bu prototipte tarayıcında (`localStorage`) saklanır.
+
+**Nasıl kullanılır?**
+
+1. Uygulamayı aç ve demo hesabıyla (`demo@rabbithole.app` / `merak-2026`) giriş yap ya da yeni hesap oluştur.
+2. Ana panelden **Boş harita (N)**, **Bir sorudan başla (Q)**, **Kaynaktan oluştur (R)** veya **Yolculuk başlat (J)** seçeneklerinden birini seç.
+3. Editörde **N** ile düğüm ekle, tutamaktan sürükleyerek ya da **C** ile bağlantı kur, ilişki türünü seç; düğüme tıklayınca açılan panelden not ve kaynak ekle.
+4. **Keşif** sayfasında bir konudan başlayıp önerilerle zinciri uzat, beğendiğin konuları haritana ekle.
+5. Haritanı **Herkese açık** yaparak yayınla; **Keşfet** sayfasında başkalarının bilgi evrenlerinde gez.
+
+Değişiklikler otomatik kaydedilir; **⌘K** ile komut paletini açarak her yere hızlıca ulaşabilirsin.
 
 ## Projenin amacı
 
@@ -207,6 +225,10 @@ Test kapsamı: servis katmanı (auth, haritalar, graf kaydı/içe aktarma doğru
 - `localStorage` kotası (~5 MB) çok büyük haritalarda sınırlayıcı olabilir; kota hatası kullanıcıya bildirilir.
 
 Ayrıntılı ilerleme ve durum için [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) dosyasına bak.
+
+## Lisans
+
+Bu proje **tescilli yazılımdır, tüm hakları saklıdır.** Kaynak kodu yalnızca incelenmek üzere görüntülenebilir; Hak Sahibinin yazılı izni olmadan kopyalanamaz, değiştirilemez, dağıtılamaz veya herhangi bir projede kullanılamaz. Ayrıntılar için [LICENSE](LICENSE) dosyasına bak.
 
 ---
 

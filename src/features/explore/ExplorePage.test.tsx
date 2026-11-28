@@ -12,7 +12,7 @@ const routes = [
 describe('ExplorePage', () => {
   beforeEach(signInDemo)
 
-  it('features the most liked public map and lists popular maps with creators', async () => {
+  it('en çok beğenilen açık haritayı öne çıkarır, popüler haritaları yaratıcılarıyla listeler', async () => {
     renderRoutes(routes, '/app/explore')
     expect(await screen.findByRole('heading', { level: 2, name: 'Bilincin Kıyıları' })).toBeInTheDocument()
     const popular = screen.getByRole('region', { name: 'Popüler haritalar' })
@@ -20,7 +20,7 @@ describe('ExplorePage', () => {
     expect(await within(popular).findByText('Elif Yıldız')).toBeInTheDocument()
   })
 
-  it('filters by category and search', async () => {
+  it('kategori ve aramayla filtreler', async () => {
     renderRoutes(routes, '/app/explore')
     await screen.findByRole('region', { name: 'Popüler haritalar' })
     await userEvent.click(screen.getByRole('button', { name: 'Doğa' }))
@@ -32,7 +32,7 @@ describe('ExplorePage', () => {
     expect(await screen.findByText('Bu aramayla eşleşen harita yok')).toBeInTheDocument()
   })
 
-  it('starts a sample journey', async () => {
+  it('örnek bir yolculuk başlatır', async () => {
     renderRoutes(routes, '/app/explore')
     const section = await screen.findByRole('region', { name: 'Örnek keşif yolculukları' })
     await userEvent.click(within(section).getAllByRole('button', { name: 'Yolculuğa çık' })[0])

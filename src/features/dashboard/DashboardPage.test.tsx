@@ -14,7 +14,7 @@ const routes = [
 describe('DashboardPage', () => {
   beforeEach(signInDemo)
 
-  it('greets the user and summarises their universe', async () => {
+  it('kullanıcıyı selamlar ve evrenini özetler', async () => {
     renderRoutes(routes, '/app')
     expect(await screen.findByText('Zeynep.')).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: '6 harita, tek bir gökyüzü' })).toBeInTheDocument()
@@ -25,7 +25,7 @@ describe('DashboardPage', () => {
     expect(openSearch).toHaveBeenCalled()
   })
 
-  it('starts a map from a question via the Q shortcut', async () => {
+  it('Q kısayoluyla bir sorudan harita başlatır', async () => {
     renderRoutes(routes, '/app')
     await screen.findByText('Zeynep.')
     await userEvent.keyboard('q')

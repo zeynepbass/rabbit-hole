@@ -12,10 +12,10 @@ const routes = [
   { path: '/app/u/:username', element: <UserProfilePage /> },
 ]
 
-describe('Profile', () => {
+describe('Profil', () => {
   beforeEach(signInDemo)
 
-  it('shows the user profile with published maps and history', async () => {
+  it('kullanıcı profilini yayınlanmış haritalar ve geçmişle gösterir', async () => {
     renderRoutes(routes, '/app/profile')
     expect(await screen.findByRole('heading', { level: 1, name: 'Zeynep Baş' })).toBeInTheDocument()
     const published = await screen.findByRole('region', { name: 'Yayınlanan haritalar' })
@@ -24,7 +24,7 @@ describe('Profile', () => {
     expect(screen.getByRole('heading', { name: 'Keşif geçmişi' })).toBeInTheDocument()
   })
 
-  it('validates and saves profile edits', async () => {
+  it('profil düzenlemelerini doğrular ve kaydeder', async () => {
     renderRoutes(routes, '/app/profile/edit')
     const website = await screen.findByLabelText('Web sitesi')
     await userEvent.clear(website)
@@ -44,14 +44,14 @@ describe('Profile', () => {
     expect(screen.getByText('@zeynep_merak')).toBeInTheDocument()
   })
 
-  it('shows another creator’s public profile', async () => {
+  it('başka bir yaratıcının açık profilini gösterir', async () => {
     renderRoutes(routes, '/app/u/elifyildiz')
     expect(await screen.findByRole('heading', { level: 1, name: 'Elif Yıldız' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Bilincin Kıyıları' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Profili düzenle' })).not.toBeInTheDocument()
   })
 
-  it('rejects unsupported or oversized avatar files', () => {
+  it('desteklenmeyen veya çok büyük avatar dosyalarını reddeder', () => {
     expect(validateAvatar(new File(['x'], 'a.gif', { type: 'image/gif' }))).toMatch(/PNG/)
     expect(validateAvatar(new File([new Uint8Array(3 * 1024 * 1024)], 'a.png', { type: 'image/png' }))).toMatch(/2 MB/)
     expect(validateAvatar(new File(['x'], 'a.png', { type: 'image/png' }))).toBeNull()

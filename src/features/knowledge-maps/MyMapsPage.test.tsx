@@ -12,7 +12,7 @@ const routes = [
 describe('MyMapsPage', () => {
   beforeEach(signInDemo)
 
-  it('lists maps and filters by visibility tab and search', async () => {
+  it('haritaları listeler, görünürlük sekmesi ve aramayla filtreler', async () => {
     renderRoutes(routes, '/app/maps')
     expect(await screen.findByRole('link', { name: 'Zihnin Kısayolları' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('tab', { name: /Herkese açık/ }))
@@ -23,7 +23,7 @@ describe('MyMapsPage', () => {
     expect(screen.getAllByRole('article')).toHaveLength(1)
   })
 
-  it('creates a map from ?new=1 and opens it in the editor', async () => {
+  it('?new=1 ile harita oluşturur ve editörde açar', async () => {
     renderRoutes(routes, '/app/maps?new=1')
     const dialog = await screen.findByRole('dialog', { name: 'Yeni bilgi haritası' })
     await userEvent.click(within(dialog).getByRole('button', { name: 'Haritayı oluştur' }))
@@ -33,7 +33,7 @@ describe('MyMapsPage', () => {
     expect(await screen.findByRole('heading', { name: 'Editör' })).toBeInTheDocument()
   })
 
-  it('deletes a map after confirmation', async () => {
+  it('onaydan sonra haritayı siler', async () => {
     renderRoutes(routes, '/app/maps')
     await userEvent.click(await screen.findByRole('button', { name: 'Stoacılığın Haritası için işlemler' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: 'Sil' }))

@@ -93,8 +93,8 @@ export function LandingPage() {
             <p className="eyebrow mt-10 flex items-center gap-3">
               <span className="h-px w-8 bg-ember" aria-hidden="true" /> Bir merak, sonsuz bağlantı
             </p>
-            <h1 id="hero" className="display mt-6 max-w-[640px]" lang="en">
-              Your curiosity has <em className="text-ember">no boundaries.</em>
+            <h1 id="hero" className="display mt-6 max-w-[640px]">
+              Merakının <em className="text-ember">sınırı yok.</em>
             </h1>
             <p className="mt-6 max-w-[520px] text-lg leading-relaxed text-t2">
               RABBIT HOLE, merak ettiğin bir konudan başlayarak yeni fikirleri, kavramları ve bilgileri keşfetmeni sağlayan interaktif bir bilgi haritalama platformu. Keşfettiklerini birbirine bağla, kendi bilgi evrenini kur ve yolculuğunu paylaş.
@@ -268,7 +268,7 @@ export function LandingPage() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-4 max-w-xs text-sm text-t2">Follow your curiosity. Discover your universe. Merakını izle, bilgi evrenini keşfet.</p>
+            <p className="mt-4 max-w-xs text-sm text-t2">Merakını izle, bilgi evrenini keşfet.</p>
           </div>
           <nav aria-label="Ürün">
             <h2 className="eyebrow mb-4">Ürün</h2>
