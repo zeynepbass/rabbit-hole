@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router'
+import { PageLoader } from '@/components/molecules/PageLoader'
 import { AppLayout } from '@/components/organisms/AppLayout'
 import { RedirectIfAuthed, RequireAuth } from '@/features/auth/RequireAuth'
 import { NotFoundPage, RouteErrorPage } from './NotFoundPage'
@@ -6,6 +7,7 @@ import { NotFoundPage, RouteErrorPage } from './NotFoundPage'
 export const router = createBrowserRouter([
   {
     errorElement: <RouteErrorPage />,
+    hydrateFallbackElement: <PageLoader />,
     children: [
       { path: '/', element: <Navigate to="/app" replace /> },
       {
@@ -20,6 +22,7 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
+          { path: '/app/maps/:mapId', lazy: () => import('@/features/knowledge-graph/KnowledgeGraphPage').then((m) => ({ Component: m.KnowledgeGraphPage })) },
           {
             path: '/app',
             element: <AppLayout />,
