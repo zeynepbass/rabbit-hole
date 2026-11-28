@@ -85,7 +85,7 @@ export function TopicsPage() {
         ) : visible.length === 0 ? (
           <EmptyState title="Eşleşen konu yok" description="Filtreleri değiştir ya da bu konuyu oluştur." action={<Button onClick={openCreate}><Plus /> Yeni konu</Button>} />
         ) : (
-          <ul className="grid gap-2 lg:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 lg:grid-cols-2">
             {visible.map((t) => (
               <li key={t.id} className="group relative flex items-start gap-4 rounded-r3 border border-b1 bg-s1 p-4 transition-colors hover:border-b3">
                 <span className="mt-1 grid size-10 shrink-0 place-items-center rounded-xl border border-b1 bg-deep">

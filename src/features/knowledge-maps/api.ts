@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { qk } from '@/lib/query-keys'
-import { mapsService, type MapInput, type PublicMapQuery } from '@/services/maps.service'
+import { mapsService, type MapInput, type PublicMapQuery, type StarterOptions } from '@/services/maps.service'
 
 export function useMyMaps() {
   return useQuery({ queryKey: qk.maps.mine, queryFn: mapsService.listMine })
@@ -21,7 +21,7 @@ function useInvalidateMaps() {
 
 export function useCreateMap() {
   const invalidate = useInvalidateMaps()
-  return useMutation({ mutationFn: (input: MapInput) => mapsService.create(input), onSuccess: invalidate })
+  return useMutation({ mutationFn: ({ input, options }: { input: MapInput; options?: StarterOptions }) => mapsService.create(input, options), onSuccess: invalidate })
 }
 
 export function useUpdateMap() {

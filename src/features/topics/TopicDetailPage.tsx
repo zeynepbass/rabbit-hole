@@ -30,7 +30,7 @@ export function TopicDetailPage() {
       <Link to="/app/topics" className={buttonVariants({ variant: 'ghost', size: 'sm', className: '-ml-3' })}>
         <ArrowLeft /> Konular
       </Link>
-      <div className="mt-6 grid gap-8 xl:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid grid-cols-1 gap-8 xl:grid-cols-[1fr_380px]">
         <article>
           <div className="flex flex-wrap items-center gap-2">
             <NodeKindChip kind={current.kind} />

@@ -49,7 +49,7 @@ export function DiscoverTopicPage() {
       <Link to="/app/explore" className={buttonVariants({ variant: 'ghost', size: 'sm', className: '-ml-3' })}>
         <ArrowLeft /> Keşfet
       </Link>
-      <div className="mt-6 grid gap-10 xl:grid-cols-[1fr_440px]">
+      <div className="mt-6 grid grid-cols-1 gap-10 xl:grid-cols-[1fr_440px]">
         <article>
           <div className="flex flex-wrap items-center gap-3">
             <NodeKindChip kind={topic.kind} />

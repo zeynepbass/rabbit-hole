@@ -11,17 +11,18 @@ export interface ButtonProps extends ComponentProps<'button'>, VariantProps<type
 }
 
 export function Button({ className, variant, size, asChild, loading, disabled, children, type, ...props }: ButtonProps) {
-  const Comp = asChild ? Slot.Root : 'button'
+  const classes = cn(buttonVariants({ variant, size }), className)
+  if (asChild) {
+    return (
+      <Slot.Root className={classes} {...props}>
+        {children}
+      </Slot.Root>
+    )
+  }
   return (
-    <Comp
-      className={cn(buttonVariants({ variant, size }), className)}
-      disabled={asChild ? undefined : disabled || loading}
-      aria-busy={loading || undefined}
-      type={asChild ? undefined : (type ?? 'button')}
-      {...props}
-    >
+    <button className={classes} disabled={disabled || loading} aria-busy={loading || undefined} type={type ?? 'button'} {...props}>
       {loading ? <Spinner className="size-4" /> : null}
       {children}
-    </Comp>
+    </button>
   )
 }
