@@ -10,6 +10,8 @@ Psikoloji → Bilişsel Önyargılar → Karar Verme → Davranışsal Ekonomi �
 
 Kullanıcı yalnızca içerik okumaz: haritasını kendisi kurar, fikirleri anlamlı ilişkilerle bağlar ve keşif yolculuğunu adım adım görselleştirir.
 
+**Canlı demo:** [zeynepbass.github.io/rabbit-hole/](https://zeynepbass.github.io/rabbit-hole/)
+
 ![Açılış sayfası](docs/screenshots/landing.jpg)
 
 > **Prototip notu:** Bu sürümde gerçek bir sunucu yoktur. Kimlik doğrulama ve tüm veriler **mock** servis katmanı üzerinden yalnızca tarayıcının `localStorage` alanında saklanır. Ayrıntılar için [Mock veri ve backend durumu](#mock-veri-ve-backend-durumu) bölümüne bak.
